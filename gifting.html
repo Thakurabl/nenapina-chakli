@@ -31,6 +31,16 @@
       <a href="journal.html">Nenapu</a>
       <a href="gifting.html" aria-current="page">Gifting</a>
     </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="4" y1="8" x2="20" y2="8" />
+        <line x1="4" y1="16" x2="20" y2="16" />
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
     <a class="cart" href="#" aria-label="Cart">
       <svg><use href="assets/sprite.svg#i-cart" /></svg>
       <span>Cart</span>
@@ -55,8 +65,8 @@
     <div class="hamper-grid">
 
       <div class="hamper-card">
-        <div class="photo">
-          <svg class="motif"><use href="assets/sprite.svg#i-dabba" /></svg>
+        <div class="photo has-scene">
+          <svg class="scene"><use href="assets/sprite.svg#i-scene-shelf" /></svg>
           <div class="photo-caption">[Photo: small tin, two chaklis, kraft paper sleeve]</div>
         </div>
         <h3>The Small Tin <span class="kannada" style="color: var(--terracotta); font-size: 0.7em; margin-left: 6px;">ಸಣ್ಣ ಡಬ್ಬ</span></h3>
@@ -73,8 +83,8 @@
 
       <div class="hamper-card featured">
         <div class="badge">Bestseller</div>
-        <div class="photo">
-          <svg class="motif"><use href="assets/sprite.svg#i-kalasha" /></svg>
+        <div class="photo has-scene">
+          <svg class="scene"><use href="assets/sprite.svg#i-scene-hamper" /></svg>
           <div class="photo-caption">[Photo: open Ajji's Box, all four chaklis arranged, handwritten note on top]</div>
         </div>
         <h3>Ajji's Box <span class="kannada" style="font-size: 0.7em; margin-left: 6px;">ಅಜ್ಜಿಯ ಡಬ್ಬ</span></h3>
@@ -120,8 +130,8 @@
 <section>
   <div class="container">
     <div class="split">
-      <div class="photo photo--square">
-        <svg class="motif"><use href="assets/sprite.svg#i-hands" /></svg>
+      <div class="photo photo--square has-scene">
+        <svg class="scene"><use href="assets/sprite.svg#i-scene-kitchen" /></svg>
         <div class="photo-caption">[Photo: Ajji's hand writing a note in Kannada on cream paper, gold-rim brass pen]</div>
       </div>
       <div>
@@ -175,8 +185,8 @@
 <section>
   <div class="container">
     <div class="split split--reverse">
-      <div class="photo photo--square">
-        <svg class="motif"><use href="assets/sprite.svg#i-dabba" /></svg>
+      <div class="photo photo--square has-scene">
+        <svg class="scene"><use href="assets/sprite.svg#i-scene-shelf" /></svg>
         <div class="photo-caption">[Photo: row of branded corporate tins, kraft paper labels, custom logo embossed on lid]</div>
       </div>
       <div>
@@ -244,6 +254,8 @@
     <span class="kannada">ಪ್ರೀತಿಯಿಂದ ಕರ್ನಾಟಕದಲ್ಲಿ ತಯಾರಿಸಲಾಗಿದೆ</span>
   </div>
 </footer>
+
+<script src="assets/script.js" defer></script>
 
 </body>
 </html>

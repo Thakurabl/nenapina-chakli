@@ -1,6 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <defs>
 
+    <!-- ============================================================
+         Shared gradients used by scene illustrations
+         ============================================================ -->
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5EDDD" />
+      <stop offset="100%" stop-color="#DCC59E" />
+    </linearGradient>
+    <linearGradient id="sky-dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A876" />
+      <stop offset="100%" stop-color="#A0432A" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="wall-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5EDDD" />
+      <stop offset="100%" stop-color="#EFE4CC" />
+    </linearGradient>
+    <radialGradient id="lamp-glow">
+      <stop offset="0%" stop-color="#B8893A" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#B8893A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="window-light" cx="0.5" cy="0.5">
+      <stop offset="0%" stop-color="#F5EDDD" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#F5EDDD" stop-opacity="0" />
+    </radialGradient>
+
     <symbol id="i-chakli" viewBox="0 0 100 100">
       <path
         d="M 50 50
@@ -144,6 +168,669 @@
         <path d="M 62 18 L 68 8" />
         <path d="M 32 38 L 28 30" />
         <path d="M 68 38 L 72 30" />
+      </g>
+    </symbol>
+
+    <!-- ============================================================
+         SCENE ILLUSTRATIONS — old Udupi homes
+         Designed to fill the photo container (preserveAspectRatio slice)
+         Use fixed atmospheric colors (not currentColor)
+         ============================================================ -->
+
+    <!-- 1. Traditional Udupi house exterior at dawn -->
+    <symbol id="i-scene-house" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#sky-dawn)" />
+      <!-- Distant ridge -->
+      <path d="M 0 132 Q 50 118, 100 122 Q 150 126, 200 116 L 200 144 L 0 144 Z" fill="#3D5A3D" opacity="0.18" />
+      <!-- Ground/courtyard -->
+      <rect y="158" width="200" height="42" fill="#A0432A" opacity="0.08" />
+      <line x1="0" y1="158" x2="200" y2="158" stroke="#1A1310" stroke-width="0.4" opacity="0.35" />
+
+      <!-- Coconut palm left -->
+      <g stroke="#3D5A3D" stroke-width="1.3" stroke-linecap="round" fill="none">
+        <path d="M 24 175 Q 23 130, 27 68" />
+        <path d="M 27 68 Q 8 55, 2 50" />
+        <path d="M 27 68 Q 6 64, 0 68" />
+        <path d="M 27 68 Q 16 54, 10 44" />
+        <path d="M 27 68 Q 47 54, 54 50" />
+        <path d="M 27 68 Q 50 64, 60 68" />
+        <path d="M 27 68 Q 37 54, 44 44" />
+      </g>
+      <circle cx="25" cy="71" r="2.4" fill="#3D5A3D" />
+      <circle cx="31" cy="72" r="2.4" fill="#3D5A3D" />
+
+      <!-- Coconut palm right -->
+      <g stroke="#3D5A3D" stroke-width="1.3" stroke-linecap="round" fill="none">
+        <path d="M 176 175 Q 175 128, 179 60" />
+        <path d="M 179 60 Q 160 47, 154 42" />
+        <path d="M 179 60 Q 156 56, 150 60" />
+        <path d="M 179 60 Q 168 46, 162 36" />
+        <path d="M 179 60 Q 196 46, 200 42" />
+        <path d="M 179 60 Q 196 56, 200 60" />
+        <path d="M 179 60 Q 189 46, 196 36" />
+      </g>
+      <circle cx="177" cy="63" r="2.4" fill="#3D5A3D" />
+      <circle cx="183" cy="64" r="2.4" fill="#3D5A3D" />
+
+      <!-- House walls -->
+      <rect x="55" y="120" width="90" height="38" fill="url(#wall-warm)" stroke="#1A1310" stroke-width="1.2" />
+      <!-- Terracotta plinth -->
+      <rect x="55" y="153" width="90" height="5" fill="#A0432A" opacity="0.75" />
+
+      <!-- Mangalore tile roof -->
+      <polygon points="45,120 100,86 155,120" fill="#A0432A" stroke="#1A1310" stroke-width="1.2" />
+      <!-- Tile texture (parallel lines following slope) -->
+      <g stroke="#7E3320" stroke-width="0.5" opacity="0.6">
+        <line x1="58" y1="115" x2="78" y2="103" />
+        <line x1="78" y1="115" x2="98" y2="91" />
+        <line x1="98" y1="115" x2="118" y2="91" />
+        <line x1="118" y1="115" x2="138" y2="103" />
+        <line x1="50" y1="118" x2="65" y2="110" />
+        <line x1="135" y1="110" x2="150" y2="118" />
+      </g>
+      <!-- Roof finial -->
+      <line x1="100" y1="86" x2="100" y2="78" stroke="#1A1310" stroke-width="1" />
+      <circle cx="100" cy="76" r="1.6" fill="#B8893A" />
+
+      <!-- Window-light glow -->
+      <ellipse cx="72" cy="134" rx="14" ry="10" fill="url(#window-light)" />
+      <ellipse cx="128" cy="134" rx="14" ry="10" fill="url(#window-light)" />
+
+      <!-- Door -->
+      <rect x="92" y="130" width="16" height="23" fill="#3D2818" stroke="#1A1310" stroke-width="0.8" />
+      <line x1="100" y1="130" x2="100" y2="153" stroke="#B8893A" stroke-width="0.4" />
+      <!-- Door arch -->
+      <path d="M 92 130 Q 100 126, 108 130" fill="none" stroke="#1A1310" stroke-width="0.8" />
+
+      <!-- Windows with jali -->
+      <g stroke="#1A1310" stroke-width="0.9" fill="none">
+        <rect x="65" y="128" width="14" height="14" />
+        <line x1="72" y1="128" x2="72" y2="142" stroke-width="0.5" />
+        <line x1="65" y1="135" x2="79" y2="135" stroke-width="0.5" />
+
+        <rect x="121" y="128" width="14" height="14" />
+        <line x1="128" y1="128" x2="128" y2="142" stroke-width="0.5" />
+        <line x1="121" y1="135" x2="135" y2="135" stroke-width="0.5" />
+      </g>
+
+      <!-- Stone steps -->
+      <line x1="88" y1="158" x2="112" y2="158" stroke="#1A1310" stroke-width="0.6" />
+      <line x1="86" y1="161" x2="114" y2="161" stroke="#1A1310" stroke-width="0.6" />
+
+      <!-- Tulasi katte (nested use of existing motif at small scale) -->
+      <g transform="translate(132, 152) scale(0.20)" stroke="#1A1310" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 28 76 L 28 60 L 36 56 L 36 40 L 64 40 L 64 56 L 72 60 L 72 76 Z" fill="#F5EDDD" />
+        <path d="M 42 56 L 42 48 L 58 48 L 58 56 Z" />
+        <path d="M 50 40 L 50 24" />
+        <path d="M 50 32 Q 44 30, 42 24" />
+        <path d="M 50 32 Q 56 30, 58 24" />
+        <path d="M 50 28 Q 46 26, 44 22" />
+        <path d="M 50 28 Q 54 26, 56 22" />
+      </g>
+
+      <!-- Birds in sky -->
+      <g stroke="#1A1310" stroke-width="0.7" fill="none" opacity="0.5">
+        <path d="M 70 30 Q 73 27, 76 30 Q 79 27, 82 30" />
+        <path d="M 130 22 Q 132 20, 134 22 Q 136 20, 138 22" />
+      </g>
+    </symbol>
+
+    <!-- 2. Verandah interior view: pillars, jhoola (swing), brass lamp -->
+    <symbol id="i-scene-verandah" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="#EFE4CC" />
+      <!-- Floor (polished stone) -->
+      <rect y="150" width="200" height="50" fill="#A0432A" opacity="0.12" />
+      <line x1="0" y1="150" x2="200" y2="150" stroke="#1A1310" stroke-width="0.5" opacity="0.4" />
+      <!-- Floor pattern -->
+      <g stroke="#1A1310" stroke-width="0.3" opacity="0.3">
+        <line x1="0" y1="170" x2="200" y2="170" />
+        <line x1="40" y1="150" x2="20" y2="200" />
+        <line x1="80" y1="150" x2="65" y2="200" />
+        <line x1="120" y1="150" x2="135" y2="200" />
+        <line x1="160" y1="150" x2="180" y2="200" />
+      </g>
+
+      <!-- Back wall with terracotta plinth -->
+      <rect x="0" y="0" width="200" height="150" fill="url(#wall-warm)" />
+      <rect x="0" y="142" width="200" height="8" fill="#A0432A" opacity="0.6" />
+
+      <!-- Roof beams overhead -->
+      <line x1="0" y1="20" x2="200" y2="20" stroke="#3D2818" stroke-width="3" />
+      <line x1="20" y1="0" x2="20" y2="20" stroke="#3D2818" stroke-width="2" />
+      <line x1="180" y1="0" x2="180" y2="20" stroke="#3D2818" stroke-width="2" />
+
+      <!-- Left carved pillar -->
+      <g fill="#3D2818" stroke="#1A1310" stroke-width="0.8">
+        <rect x="28" y="22" width="14" height="128" />
+        <!-- Capital -->
+        <rect x="24" y="22" width="22" height="6" />
+        <!-- Base -->
+        <rect x="24" y="144" width="22" height="6" />
+        <!-- Carvings -->
+        <line x1="35" y1="50" x2="35" y2="130" stroke="#B8893A" stroke-width="0.5" />
+        <circle cx="35" cy="60" r="2" fill="#B8893A" />
+        <circle cx="35" cy="90" r="2" fill="#B8893A" />
+        <circle cx="35" cy="120" r="2" fill="#B8893A" />
+      </g>
+
+      <!-- Right carved pillar -->
+      <g fill="#3D2818" stroke="#1A1310" stroke-width="0.8">
+        <rect x="158" y="22" width="14" height="128" />
+        <rect x="154" y="22" width="22" height="6" />
+        <rect x="154" y="144" width="22" height="6" />
+        <line x1="165" y1="50" x2="165" y2="130" stroke="#B8893A" stroke-width="0.5" />
+        <circle cx="165" cy="60" r="2" fill="#B8893A" />
+        <circle cx="165" cy="90" r="2" fill="#B8893A" />
+        <circle cx="165" cy="120" r="2" fill="#B8893A" />
+      </g>
+
+      <!-- Jhoola (swing) chains -->
+      <line x1="80" y1="22" x2="80" y2="105" stroke="#1A1310" stroke-width="0.7" />
+      <line x1="120" y1="22" x2="120" y2="105" stroke="#1A1310" stroke-width="0.7" />
+      <!-- Chain detail -->
+      <g stroke="#1A1310" stroke-width="0.5" fill="none">
+        <circle cx="80" cy="40" r="1" />
+        <circle cx="80" cy="50" r="1" />
+        <circle cx="80" cy="60" r="1" />
+        <circle cx="80" cy="70" r="1" />
+        <circle cx="80" cy="80" r="1" />
+        <circle cx="80" cy="90" r="1" />
+        <circle cx="120" cy="40" r="1" />
+        <circle cx="120" cy="50" r="1" />
+        <circle cx="120" cy="60" r="1" />
+        <circle cx="120" cy="70" r="1" />
+        <circle cx="120" cy="80" r="1" />
+        <circle cx="120" cy="90" r="1" />
+      </g>
+      <!-- Swing seat (carved wood) -->
+      <rect x="72" y="105" width="56" height="8" fill="#3D2818" stroke="#1A1310" stroke-width="0.8" />
+      <rect x="72" y="112" width="56" height="3" fill="#1A1310" />
+      <!-- Cushion -->
+      <rect x="76" y="100" width="48" height="6" fill="#A0432A" opacity="0.75" />
+
+      <!-- Hanging brass lamp -->
+      <line x1="100" y1="22" x2="100" y2="42" stroke="#1A1310" stroke-width="0.6" />
+      <ellipse cx="100" cy="42" rx="6" ry="2" fill="#B8893A" stroke="#1A1310" stroke-width="0.8" />
+      <path d="M 96 44 Q 100 52, 104 44" fill="#B8893A" stroke="#1A1310" stroke-width="0.8" />
+      <circle cx="100" cy="42" r="2" fill="url(#lamp-glow)" />
+      <!-- Lamp glow -->
+      <circle cx="100" cy="48" r="20" fill="url(#lamp-glow)" />
+
+      <!-- Small Krishna print on wall -->
+      <rect x="92" y="60" width="16" height="22" fill="#F5EDDD" stroke="#1A1310" stroke-width="0.8" />
+      <circle cx="100" cy="68" r="3" fill="none" stroke="#A0432A" stroke-width="0.7" />
+      <path d="M 96 78 Q 100 75, 104 78" fill="none" stroke="#A0432A" stroke-width="0.6" />
+
+      <!-- Wall sconce / niche left -->
+      <rect x="55" y="80" width="8" height="14" fill="none" stroke="#1A1310" stroke-width="0.7" />
+      <!-- Wall sconce right -->
+      <rect x="137" y="80" width="8" height="14" fill="none" stroke="#1A1310" stroke-width="0.7" />
+    </symbol>
+
+    <!-- 3. Old Udupi kitchen: brass kadhai, hands kneading, hanging utensils, window light -->
+    <symbol id="i-scene-kitchen" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#wall-warm)" />
+      <!-- Back wall texture: faint vertical lines -->
+      <g stroke="#A0432A" stroke-width="0.3" opacity="0.18">
+        <line x1="0" y1="0" x2="0" y2="200" />
+        <line x1="40" y1="0" x2="40" y2="200" />
+        <line x1="80" y1="0" x2="80" y2="200" />
+        <line x1="120" y1="0" x2="120" y2="200" />
+        <line x1="160" y1="0" x2="160" y2="200" />
+        <line x1="200" y1="0" x2="200" y2="200" />
+      </g>
+
+      <!-- Window (top right) with light stream -->
+      <rect x="140" y="20" width="40" height="40" fill="#F5EDDD" stroke="#1A1310" stroke-width="1.2" />
+      <line x1="160" y1="20" x2="160" y2="60" stroke="#1A1310" stroke-width="0.6" />
+      <line x1="140" y1="40" x2="180" y2="40" stroke="#1A1310" stroke-width="0.6" />
+      <!-- Light beam from window -->
+      <polygon points="140,60 180,60 175,200 100,200" fill="#F5EDDD" opacity="0.35" />
+
+      <!-- Counter / working surface -->
+      <rect x="0" y="130" width="200" height="6" fill="#3D2818" />
+      <rect x="0" y="136" width="200" height="44" fill="#A0432A" opacity="0.15" />
+
+      <!-- Brass plate (top-down on counter) with dough -->
+      <ellipse cx="60" cy="125" rx="32" ry="8" fill="#B8893A" stroke="#1A1310" stroke-width="0.9" />
+      <ellipse cx="60" cy="122" rx="24" ry="5" fill="#D4A85A" />
+      <!-- Dough mound -->
+      <ellipse cx="60" cy="118" rx="14" ry="4" fill="#EFE4CC" stroke="#1A1310" stroke-width="0.6" />
+
+      <!-- Hands kneading -->
+      <g fill="#EFE4CC" stroke="#1A1310" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Left hand -->
+        <path d="M 36 110 Q 38 100, 45 96 Q 52 92, 56 100 Q 58 108, 56 116 L 50 118 Q 42 118, 36 110 Z" />
+        <!-- Right hand -->
+        <path d="M 84 110 Q 82 100, 75 96 Q 68 92, 64 100 Q 62 108, 64 116 L 70 118 Q 78 118, 84 110 Z" />
+        <!-- Wrist creases -->
+        <path d="M 42 102 Q 45 100, 48 102" stroke-width="0.5" fill="none" />
+        <path d="M 72 102 Q 75 100, 78 102" stroke-width="0.5" fill="none" />
+      </g>
+
+      <!-- Brass kadhai on stove (right side) -->
+      <ellipse cx="145" cy="145" rx="22" ry="4" fill="#3D2818" />
+      <path d="M 123 145 Q 122 165, 145 168 Q 168 165, 167 145 Z" fill="#B8893A" stroke="#1A1310" stroke-width="1" />
+      <ellipse cx="145" cy="145" rx="22" ry="4" fill="#D4A85A" stroke="#1A1310" stroke-width="0.8" />
+      <!-- Handle -->
+      <path d="M 167 145 Q 178 142, 180 138" fill="none" stroke="#1A1310" stroke-width="1.2" />
+      <!-- Steam -->
+      <g stroke="#1A1310" stroke-width="0.6" fill="none" opacity="0.5">
+        <path d="M 138 140 Q 140 132, 138 124" />
+        <path d="M 145 138 Q 147 130, 145 120" />
+        <path d="M 152 140 Q 154 132, 152 124" />
+      </g>
+      <!-- Stove -->
+      <rect x="120" y="168" width="50" height="12" fill="#3D2818" stroke="#1A1310" stroke-width="0.8" />
+      <!-- Flame hint -->
+      <path d="M 138 168 Q 140 174, 142 168" fill="#A0432A" opacity="0.7" />
+      <path d="M 148 168 Q 150 175, 152 168" fill="#A0432A" opacity="0.7" />
+
+      <!-- Hanging utensils row (top) -->
+      <line x1="0" y1="78" x2="135" y2="78" stroke="#1A1310" stroke-width="0.8" />
+      <g fill="none" stroke="#1A1310" stroke-width="0.8">
+        <!-- Ladle -->
+        <line x1="20" y1="78" x2="20" y2="102" />
+        <circle cx="20" cy="106" r="4" fill="#B8893A" />
+        <!-- Spatula -->
+        <line x1="40" y1="78" x2="40" y2="100" />
+        <rect x="36" y="100" width="8" height="6" fill="#3D2818" />
+        <!-- Skimmer -->
+        <line x1="60" y1="78" x2="60" y2="98" />
+        <ellipse cx="60" cy="103" rx="5" ry="3" fill="#B8893A" />
+        <circle cx="58" cy="102" r="0.5" fill="#1A1310" />
+        <circle cx="62" cy="102" r="0.5" fill="#1A1310" />
+        <!-- Spoon -->
+        <line x1="80" y1="78" x2="80" y2="100" />
+        <ellipse cx="80" cy="104" rx="3" ry="4" fill="#B8893A" />
+        <!-- Another ladle -->
+        <line x1="100" y1="78" x2="100" y2="102" />
+        <circle cx="100" cy="106" r="3.5" fill="#D4A85A" />
+        <!-- Tongs -->
+        <line x1="120" y1="78" x2="118" y2="100" />
+        <line x1="120" y1="78" x2="122" y2="100" />
+      </g>
+    </symbol>
+
+    <!-- 4. Tulasi katte in courtyard at dusk, oil lamps lit -->
+    <symbol id="i-scene-tulasi-courtyard" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#sky-dusk)" />
+      <!-- House silhouette behind -->
+      <polygon points="0,90 0,140 200,140 200,80 160,55 100,40 40,55" fill="#3D2818" opacity="0.4" />
+      <polygon points="40,55 100,30 160,55" fill="#7E3320" opacity="0.7" />
+      <!-- Tile detail on silhouette -->
+      <g stroke="#1A1310" stroke-width="0.4" opacity="0.4">
+        <line x1="50" y1="50" x2="70" y2="40" />
+        <line x1="80" y1="40" x2="100" y2="32" />
+        <line x1="100" y1="32" x2="120" y2="40" />
+        <line x1="130" y1="40" x2="150" y2="50" />
+      </g>
+      <!-- Windows lit -->
+      <rect x="30" y="100" width="14" height="14" fill="#B8893A" opacity="0.7" />
+      <rect x="156" y="100" width="14" height="14" fill="#B8893A" opacity="0.7" />
+
+      <!-- Courtyard paving -->
+      <rect y="140" width="200" height="60" fill="#A0432A" opacity="0.18" />
+      <g stroke="#1A1310" stroke-width="0.5" opacity="0.35">
+        <line x1="0" y1="160" x2="200" y2="160" />
+        <line x1="40" y1="140" x2="20" y2="200" />
+        <line x1="80" y1="140" x2="70" y2="200" />
+        <line x1="120" y1="140" x2="130" y2="200" />
+        <line x1="160" y1="140" x2="180" y2="200" />
+      </g>
+
+      <!-- Tulasi katte (centered, larger) -->
+      <g transform="translate(80, 90) scale(0.4)" stroke="#1A1310" stroke-width="2" fill="#F5EDDD" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 28 76 L 28 60 L 36 56 L 36 40 L 64 40 L 64 56 L 72 60 L 72 76 Z" />
+        <path d="M 42 56 L 42 48 L 58 48 L 58 56 Z" fill="#3D2818" />
+        <!-- Tulasi plant -->
+        <g stroke="#3D5A3D" stroke-width="2" fill="none">
+          <path d="M 50 40 L 50 22" />
+          <path d="M 50 32 Q 44 30, 42 22" />
+          <path d="M 50 32 Q 56 30, 58 22" />
+          <path d="M 50 28 Q 46 26, 44 20" />
+          <path d="M 50 28 Q 54 26, 56 20" />
+          <path d="M 50 24 Q 48 20, 48 14" />
+          <path d="M 50 24 Q 52 20, 52 14" />
+        </g>
+        <!-- Steps -->
+        <path d="M 32 76 L 68 76" stroke-width="2" />
+      </g>
+
+      <!-- Two oil lamps in courtyard, one each side -->
+      <g>
+        <!-- Left lamp -->
+        <ellipse cx="55" cy="172" rx="6" ry="2" fill="#1A1310" />
+        <path d="M 49 170 Q 49 166, 55 166 Q 61 166, 61 170" fill="#B8893A" stroke="#1A1310" stroke-width="0.6" />
+        <ellipse cx="55" cy="166" rx="3" ry="1" fill="#A0432A" />
+        <path d="M 55 165 Q 56 161, 55 158 Q 54 161, 55 165" fill="#B8893A" />
+        <circle cx="55" cy="166" r="10" fill="url(#lamp-glow)" />
+        <!-- Right lamp -->
+        <ellipse cx="145" cy="172" rx="6" ry="2" fill="#1A1310" />
+        <path d="M 139 170 Q 139 166, 145 166 Q 151 166, 151 170" fill="#B8893A" stroke="#1A1310" stroke-width="0.6" />
+        <ellipse cx="145" cy="166" rx="3" ry="1" fill="#A0432A" />
+        <path d="M 145 165 Q 146 161, 145 158 Q 144 161, 145 165" fill="#B8893A" />
+        <circle cx="145" cy="166" r="10" fill="url(#lamp-glow)" />
+      </g>
+
+      <!-- Kolam (rangoli pattern) at front -->
+      <g stroke="#F5EDDD" stroke-width="0.6" fill="none" opacity="0.7">
+        <circle cx="100" cy="180" r="6" />
+        <path d="M 100 174 L 100 186 M 94 180 L 106 180 M 96 176 L 104 184 M 104 176 L 96 184" />
+      </g>
+
+      <!-- Jasmine garland hanging on katte -->
+      <g fill="#F5EDDD" stroke="#3D5A3D" stroke-width="0.4" opacity="0.85">
+        <circle cx="100" cy="116" r="1" />
+        <circle cx="105" cy="118" r="1" />
+        <circle cx="110" cy="119" r="1" />
+        <circle cx="115" cy="120" r="1" />
+        <circle cx="120" cy="119" r="1" />
+        <circle cx="125" cy="118" r="1" />
+        <path d="M 100 116 Q 112 122, 125 118" stroke-width="0.3" />
+      </g>
+    </symbol>
+
+    <!-- 5. Dabba shelf above the stove -->
+    <symbol id="i-scene-shelf" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#wall-warm)" />
+      <!-- Wall variation -->
+      <g stroke="#A0432A" stroke-width="0.3" opacity="0.15">
+        <line x1="0" y1="40" x2="200" y2="42" />
+        <line x1="0" y1="90" x2="200" y2="88" />
+        <line x1="0" y1="170" x2="200" y2="172" />
+      </g>
+
+      <!-- Shelf (wooden) -->
+      <rect x="10" y="100" width="180" height="8" fill="#3D2818" stroke="#1A1310" stroke-width="1" />
+      <line x1="10" y1="108" x2="190" y2="108" stroke="#B8893A" stroke-width="0.5" opacity="0.5" />
+      <!-- Shelf brackets -->
+      <polygon points="14,108 14,118 24,108" fill="#3D2818" />
+      <polygon points="186,108 186,118 176,108" fill="#3D2818" />
+
+      <!-- Row of dabbas -->
+      <!-- Dabba 1: large steel -->
+      <g>
+        <ellipse cx="35" cy="75" rx="18" ry="3" fill="#1A1310" />
+        <rect x="17" y="75" width="36" height="25" fill="#C9A876" stroke="#1A1310" stroke-width="1" />
+        <ellipse cx="35" cy="100" rx="18" ry="3" fill="#3D2818" />
+        <!-- Engraved chakli -->
+        <g transform="translate(27, 82) scale(0.15)" stroke="#7E3320" stroke-width="2" fill="none">
+          <path d="M 50 50 A 6 6 0 0 1 50 62 A 12 12 0 0 1 50 38 A 18 18 0 0 1 50 68 A 24 24 0 0 1 50 32" />
+        </g>
+        <!-- Handle -->
+        <path d="M 30 72 Q 35 68, 40 72" fill="none" stroke="#1A1310" stroke-width="0.7" />
+      </g>
+
+      <!-- Dabba 2: brass, taller -->
+      <g>
+        <ellipse cx="80" cy="65" rx="15" ry="3" fill="#1A1310" />
+        <rect x="65" y="65" width="30" height="35" fill="#B8893A" stroke="#1A1310" stroke-width="1" />
+        <ellipse cx="80" cy="100" rx="15" ry="3" fill="#3D2818" />
+        <!-- Decorative band -->
+        <line x1="65" y1="76" x2="95" y2="76" stroke="#7E3320" stroke-width="0.4" />
+        <line x1="65" y1="92" x2="95" y2="92" stroke="#7E3320" stroke-width="0.4" />
+        <!-- Handle -->
+        <path d="M 76 62 Q 80 58, 84 62" fill="none" stroke="#1A1310" stroke-width="0.7" />
+      </g>
+
+      <!-- Dabba 3: small steel -->
+      <g>
+        <ellipse cx="120" cy="82" rx="12" ry="2.5" fill="#1A1310" />
+        <rect x="108" y="82" width="24" height="18" fill="#C9A876" stroke="#1A1310" stroke-width="1" />
+        <ellipse cx="120" cy="100" rx="12" ry="2.5" fill="#3D2818" />
+        <path d="M 116 79 Q 120 76, 124 79" fill="none" stroke="#1A1310" stroke-width="0.7" />
+      </g>
+
+      <!-- Dabba 4: tall brass -->
+      <g>
+        <ellipse cx="160" cy="68" rx="14" ry="3" fill="#1A1310" />
+        <rect x="146" y="68" width="28" height="32" fill="#B8893A" stroke="#1A1310" stroke-width="1" />
+        <ellipse cx="160" cy="100" rx="14" ry="3" fill="#3D2818" />
+        <line x1="146" y1="80" x2="174" y2="80" stroke="#7E3320" stroke-width="0.4" />
+        <line x1="146" y1="92" x2="174" y2="92" stroke="#7E3320" stroke-width="0.4" />
+        <path d="M 156 65 Q 160 61, 164 65" fill="none" stroke="#1A1310" stroke-width="0.7" />
+      </g>
+
+      <!-- Small spice tin -->
+      <g>
+        <rect x="180" y="86" width="14" height="14" fill="#A0432A" stroke="#1A1310" stroke-width="0.8" />
+        <circle cx="187" cy="88" r="1.5" fill="#B8893A" />
+      </g>
+
+      <!-- Below shelf: hanging spice bags -->
+      <g stroke="#1A1310" stroke-width="0.5" fill="none">
+        <line x1="40" y1="108" x2="40" y2="125" />
+        <ellipse cx="40" cy="130" rx="5" ry="6" fill="#EFE4CC" />
+        <line x1="100" y1="108" x2="100" y2="125" />
+        <ellipse cx="100" cy="130" rx="5" ry="6" fill="#EFE4CC" />
+        <line x1="160" y1="108" x2="160" y2="125" />
+        <ellipse cx="160" cy="130" rx="5" ry="6" fill="#EFE4CC" />
+      </g>
+
+      <!-- Counter surface (bottom) -->
+      <rect y="170" width="200" height="30" fill="#3D2818" />
+      <line x1="0" y1="170" x2="200" y2="170" stroke="#1A1310" stroke-width="1.2" />
+      <line x1="0" y1="175" x2="200" y2="175" stroke="#B8893A" stroke-width="0.4" opacity="0.5" />
+    </symbol>
+
+    <!-- 6. Chakli on banana leaf, top-down, brass plate edge, small lamp -->
+    <symbol id="i-scene-chakli-leaf" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#wall-warm)" />
+      <!-- Wood table grain -->
+      <g stroke="#A0432A" stroke-width="0.4" opacity="0.18">
+        <path d="M 0 50 Q 100 55, 200 48" fill="none" />
+        <path d="M 0 110 Q 100 115, 200 108" fill="none" />
+        <path d="M 0 160 Q 100 165, 200 158" fill="none" />
+      </g>
+
+      <!-- Banana leaf (large, centered, slightly tilted) -->
+      <g transform="translate(100, 100) rotate(-8)">
+        <path d="M -80 0 Q 0 -55, 80 0 Q 0 55, -80 0 Z" fill="#3D5A3D" opacity="0.85" stroke="#1A1310" stroke-width="1" />
+        <!-- Center vein -->
+        <path d="M -78 0 L 78 0" stroke="#1A1310" stroke-width="0.8" opacity="0.5" />
+        <!-- Side veins -->
+        <g stroke="#1A1310" stroke-width="0.5" opacity="0.4" fill="none">
+          <path d="M -60 -15 L -40 0" />
+          <path d="M -40 -25 L -20 0" />
+          <path d="M -20 -28 L 0 0" />
+          <path d="M 0 -28 L 20 0" />
+          <path d="M 20 -25 L 40 0" />
+          <path d="M 40 -15 L 60 0" />
+          <path d="M -60 15 L -40 0" />
+          <path d="M -40 25 L -20 0" />
+          <path d="M -20 28 L 0 0" />
+          <path d="M 0 28 L 20 0" />
+          <path d="M 20 25 L 40 0" />
+          <path d="M 40 15 L 60 0" />
+        </g>
+      </g>
+
+      <!-- 4 chaklis arranged on leaf -->
+      <g stroke="#7E3320" stroke-width="1.5" fill="#B8893A" opacity="0.95">
+        <g transform="translate(70, 75)">
+          <circle r="14" fill="#D4A85A" stroke="#7E3320" stroke-width="1.5" />
+          <g stroke="#7E3320" stroke-width="1.5" fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 4 A 4 4 0 0 1 0 -4 A 6 6 0 0 1 0 6 A 8 8 0 0 1 0 -8 A 10 10 0 0 1 0 10" />
+          </g>
+        </g>
+        <g transform="translate(130, 75)">
+          <circle r="14" fill="#D4A85A" stroke="#7E3320" stroke-width="1.5" />
+          <g stroke="#7E3320" stroke-width="1.5" fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 4 A 4 4 0 0 1 0 -4 A 6 6 0 0 1 0 6 A 8 8 0 0 1 0 -8 A 10 10 0 0 1 0 10" />
+          </g>
+        </g>
+        <g transform="translate(70, 125)">
+          <circle r="14" fill="#D4A85A" stroke="#7E3320" stroke-width="1.5" />
+          <g stroke="#7E3320" stroke-width="1.5" fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 4 A 4 4 0 0 1 0 -4 A 6 6 0 0 1 0 6 A 8 8 0 0 1 0 -8 A 10 10 0 0 1 0 10" />
+          </g>
+        </g>
+        <g transform="translate(130, 125)">
+          <circle r="14" fill="#D4A85A" stroke="#7E3320" stroke-width="1.5" />
+          <g stroke="#7E3320" stroke-width="1.5" fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 4 A 4 4 0 0 1 0 -4 A 6 6 0 0 1 0 6 A 8 8 0 0 1 0 -8 A 10 10 0 0 1 0 10" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Brass plate edge (corner, partial) -->
+      <path d="M 0 0 Q 30 0, 30 30 Q 0 30, 0 0 Z" fill="#B8893A" stroke="#1A1310" stroke-width="1" />
+      <path d="M 5 5 Q 22 5, 22 22 Q 5 22, 5 5" fill="#D4A85A" stroke="#7E3320" stroke-width="0.5" />
+
+      <!-- Small oil lamp bottom right -->
+      <ellipse cx="170" cy="175" rx="10" ry="3" fill="#1A1310" />
+      <path d="M 160 173 Q 160 168, 170 168 Q 180 168, 180 173" fill="#B8893A" stroke="#1A1310" stroke-width="0.7" />
+      <ellipse cx="170" cy="168" rx="5" ry="1.5" fill="#A0432A" />
+      <path d="M 170 167 Q 171 162, 170 157 Q 169 162, 170 167" fill="#D4A85A" />
+      <circle cx="170" cy="168" r="14" fill="url(#lamp-glow)" />
+    </symbol>
+
+    <!-- 7. Open gift hamper with chaklis arranged inside, handwritten note -->
+    <symbol id="i-scene-hamper" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#wall-warm)" />
+      <!-- Wood grain table -->
+      <g stroke="#A0432A" stroke-width="0.4" opacity="0.18">
+        <path d="M 0 30 Q 100 35, 200 28" fill="none" />
+        <path d="M 0 170 Q 100 175, 200 168" fill="none" />
+      </g>
+
+      <!-- Hamper outer box (slight 3D perspective, top-down) -->
+      <polygon points="30,55 170,55 165,160 35,160" fill="#3D2818" stroke="#1A1310" stroke-width="1.2" />
+      <!-- Inner liner (banana leaf green) -->
+      <polygon points="40,65 160,65 156,150 44,150" fill="#3D5A3D" opacity="0.85" stroke="#1A1310" stroke-width="0.8" />
+      <!-- Leaf veins -->
+      <g stroke="#1A1310" stroke-width="0.4" opacity="0.4" fill="none">
+        <path d="M 100 65 L 100 150" />
+        <path d="M 60 75 L 100 110" />
+        <path d="M 60 110 L 100 110" />
+        <path d="M 60 140 L 100 110" />
+        <path d="M 140 75 L 100 110" />
+        <path d="M 140 110 L 100 110" />
+        <path d="M 140 140 L 100 110" />
+      </g>
+
+      <!-- 4 chaklis arranged in hamper -->
+      <g stroke="#7E3320" stroke-width="1.4" fill="#D4A85A">
+        <g transform="translate(65, 90)">
+          <circle r="12" />
+          <g fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 3 A 3 3 0 0 1 0 -3 A 5 5 0 0 1 0 5 A 7 7 0 0 1 0 -7 A 9 9 0 0 1 0 9" />
+          </g>
+        </g>
+        <g transform="translate(135, 90)">
+          <circle r="12" />
+          <g fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 3 A 3 3 0 0 1 0 -3 A 5 5 0 0 1 0 5 A 7 7 0 0 1 0 -7 A 9 9 0 0 1 0 9" />
+          </g>
+        </g>
+        <g transform="translate(65, 130)">
+          <circle r="12" />
+          <g fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 3 A 3 3 0 0 1 0 -3 A 5 5 0 0 1 0 5 A 7 7 0 0 1 0 -7 A 9 9 0 0 1 0 9" />
+          </g>
+        </g>
+        <g transform="translate(135, 130)">
+          <circle r="12" />
+          <g fill="none">
+            <path d="M 0 0 A 2 2 0 0 1 0 3 A 3 3 0 0 1 0 -3 A 5 5 0 0 1 0 5 A 7 7 0 0 1 0 -7 A 9 9 0 0 1 0 9" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Handwritten note (cream paper) lying on top -->
+      <g transform="translate(100, 165) rotate(-4)">
+        <rect x="-32" y="-10" width="64" height="22" fill="#F5EDDD" stroke="#1A1310" stroke-width="0.7" />
+        <!-- Ink lines (cursive simulation) -->
+        <g stroke="#1A1310" stroke-width="0.45" fill="none" opacity="0.7">
+          <path d="M -26 -4 Q -22 -6, -18 -4 Q -14 -2, -10 -4 Q -6 -6, -2 -4 Q 2 -2, 6 -4 Q 10 -6, 14 -4 Q 18 -2, 22 -4" />
+          <path d="M -26 1 Q -22 -1, -18 1 Q -14 3, -10 1 Q -6 -1, -2 1 Q 2 3, 6 1 Q 10 -1, 14 1" />
+          <path d="M -26 6 Q -22 4, -18 6 Q -14 8, -10 6 Q -6 4, -2 6 Q 2 8, 6 6 Q 10 4, 14 6 Q 18 8, 22 6" />
+        </g>
+      </g>
+
+      <!-- Jute string tied around -->
+      <g stroke="#7E3320" stroke-width="1.2" fill="none">
+        <line x1="100" y1="50" x2="100" y2="165" />
+        <line x1="25" y1="105" x2="175" y2="105" />
+        <!-- Knot -->
+        <ellipse cx="100" cy="105" rx="4" ry="3" fill="#7E3320" />
+        <!-- Loose ends -->
+        <path d="M 96 105 Q 88 108, 82 115" />
+        <path d="M 104 105 Q 112 108, 118 115" />
+      </g>
+
+      <!-- Jasmine sprig in corner -->
+      <g fill="#F5EDDD" stroke="#3D5A3D" stroke-width="0.5">
+        <circle cx="170" cy="45" r="2" />
+        <circle cx="175" cy="42" r="2" />
+        <circle cx="180" cy="48" r="2" />
+        <path d="M 170 45 Q 175 42, 180 48" stroke-width="0.3" fill="none" />
+      </g>
+    </symbol>
+
+    <!-- 8. Stone grinder in a quiet corner with morning light -->
+    <symbol id="i-scene-grinder-corner" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="200" fill="url(#wall-warm)" />
+
+      <!-- Window on right with light -->
+      <rect x="155" y="20" width="35" height="50" fill="#F5EDDD" stroke="#1A1310" stroke-width="1.2" />
+      <line x1="172" y1="20" x2="172" y2="70" stroke="#1A1310" stroke-width="0.6" />
+      <line x1="155" y1="45" x2="190" y2="45" stroke="#1A1310" stroke-width="0.6" />
+      <!-- Light beam -->
+      <polygon points="155,70 190,70 170,200 90,200" fill="#F5EDDD" opacity="0.3" />
+
+      <!-- Wall corner line -->
+      <line x1="40" y1="0" x2="40" y2="200" stroke="#1A1310" stroke-width="0.5" opacity="0.3" />
+
+      <!-- Wooden cabinet on left -->
+      <rect x="0" y="80" width="40" height="120" fill="#3D2818" stroke="#1A1310" stroke-width="1" />
+      <line x1="20" y1="80" x2="20" y2="200" stroke="#1A1310" stroke-width="0.6" />
+      <!-- Cabinet handles -->
+      <circle cx="14" cy="130" r="1" fill="#B8893A" />
+      <circle cx="26" cy="130" r="1" fill="#B8893A" />
+      <!-- Drawer line -->
+      <line x1="0" y1="110" x2="40" y2="110" stroke="#1A1310" stroke-width="0.5" />
+
+      <!-- Floor (stone tile) -->
+      <rect y="180" width="200" height="20" fill="#A0432A" opacity="0.15" />
+      <line x1="0" y1="180" x2="200" y2="180" stroke="#1A1310" stroke-width="0.6" />
+
+      <!-- Stone grinder (kallu rubbu) — large, centered -->
+      <!-- Base -->
+      <ellipse cx="110" cy="170" rx="40" ry="9" fill="#1A1310" />
+      <path d="M 70 170 L 70 145 Q 110 138, 150 145 L 150 170" fill="#7E3320" opacity="0.4" stroke="#1A1310" stroke-width="1.2" />
+      <ellipse cx="110" cy="145" rx="40" ry="9" fill="#3D2818" stroke="#1A1310" stroke-width="1.2" />
+      <ellipse cx="110" cy="145" rx="40" ry="9" fill="#A0432A" opacity="0.25" />
+
+      <!-- Top stone -->
+      <ellipse cx="110" cy="130" rx="26" ry="6" fill="#3D2818" stroke="#1A1310" stroke-width="1.2" />
+      <path d="M 84 130 L 84 145 M 136 130 L 136 145" stroke="#1A1310" stroke-width="1" />
+      <!-- Wear pattern -->
+      <ellipse cx="110" cy="129" rx="20" ry="3" fill="#1A1310" opacity="0.4" />
+
+      <!-- Handle -->
+      <circle cx="128" cy="128" r="2.5" fill="#B8893A" stroke="#1A1310" stroke-width="0.6" />
+      <line x1="128" y1="128" x2="146" y2="115" stroke="#3D2818" stroke-width="2" />
+      <circle cx="146" cy="115" r="2" fill="#3D2818" />
+
+      <!-- Bowl of urad dal beside grinder -->
+      <ellipse cx="60" cy="160" rx="14" ry="3" fill="#1A1310" />
+      <path d="M 46 160 Q 46 170, 60 172 Q 74 170, 74 160" fill="#B8893A" stroke="#1A1310" stroke-width="0.9" />
+      <ellipse cx="60" cy="160" rx="14" ry="3" fill="#D4A85A" stroke="#7E3320" stroke-width="0.5" />
+      <!-- Urad grains -->
+      <g fill="#3D2818">
+        <circle cx="54" cy="158" r="1" />
+        <circle cx="58" cy="159" r="1" />
+        <circle cx="62" cy="158" r="1" />
+        <circle cx="66" cy="160" r="1" />
+        <circle cx="56" cy="161" r="1" />
+        <circle cx="64" cy="161" r="1" />
+      </g>
+
+      <!-- Flour dust on the ground -->
+      <g fill="#F5EDDD" opacity="0.8">
+        <ellipse cx="110" cy="178" rx="35" ry="3" />
       </g>
     </symbol>
 
